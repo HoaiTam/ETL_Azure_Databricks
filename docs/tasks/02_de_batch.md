@@ -944,7 +944,7 @@ Power BI chỉ đọc bảng nhỏ đã tổng hợp: kpi_daily, kpi_by_dow_hour
 
 - [x] `sum(items)` của `department_sales` bằng `count(*)` của `fact_order_lines` (33.819.106).
 - [x] `product_360` đúng 49.688 dòng.
-- [ ] P1 dùng `sp-test-bi` đọc được `gold.*` qua warehouse và bị từ chối khi đọc `silver.*`.
+- [x] P1 dùng `sp-test-bi` đọc được `gold.*` qua warehouse và bị từ chối khi đọc `silver.*` (đạt ngày 29/11, statement ID ở [de/05 mục 4.2](../de/05_gold_serving.md#42-nghiệm-thu-bảng-phục-vụ-bi-ad-de-23)).
 
 [Bằng chứng đối soát G4 prod](../de/05_gold_serving.md#đối-soát-ad-de-23-trên-prod-sub-d).
 

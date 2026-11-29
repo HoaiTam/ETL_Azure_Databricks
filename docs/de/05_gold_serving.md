@@ -252,7 +252,7 @@ Ngày 28/11/2026, G4 prod đạt 4/4 trên Databricks run `710896176146630` sau 
 | `dim_department`, số mã phân biệt và `max(n)` | 21 / 1 |
 | `bi_user_access`, số người và số ngành | 2 / 2 |
 
-Gold đã sẵn sàng cho phép thử quyền trên `wh-instacart-bi`. P1 thực hiện và ghi kết quả vào #59.
+Gold đủ dữ liệu để thử quyền trên `wh-instacart-bi`. P1 đã thử bằng `sp-test-bi` ngày 29/11: kết quả ở bảng cuối mục này.
 
 [Terraform](../../infra/envs/30-databricks.tfvars) gán vai `bi` cho P4, đồng thời
 P4 có vai `ds`. Stack áp dụng hợp quyền theo từng thành viên. Vai `bi` có
