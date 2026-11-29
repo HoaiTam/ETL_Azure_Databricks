@@ -876,8 +876,8 @@ Chốt G3 phía DE: ds_data v1 và file txt cho cụm Hadoop local sẵn sàng t
 
 **Xong khi**
 
-- [ ] Task check xanh
-- [ ] _manifest.json đủ 3 cấp × 4 quy mô
+- [x] Task `check` xanh trên prod
+- [x] `_manifest.json` prod đủ 3 cấp × 4 quy mô
 - [ ] P4 (vai ds, không thuộc de) đọc được ds_data và exports; INSERT báo PERMISSION_DENIED
 - [ ] Chạy lại job với v1 không đổi dữ liệu
 
