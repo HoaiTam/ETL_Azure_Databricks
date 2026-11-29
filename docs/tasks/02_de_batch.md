@@ -801,9 +801,11 @@ pl_master 02:00 chạy CDC → OFF → job Databricks; Databricks chỉ chạy k
 
 **Xong khi**
 
-- [ ] pl_master chạy xanh trọn chuỗi
-- [ ] ops.pipeline_runs hoặc job run có adf_run_id khớp RunId của ADF
-- [ ] Activity Databricks không chạy khi CDC lỗi
+- [x] `pl_master` chạy xanh trọn chuỗi qua ADF Recovery.
+- [x] `ops.pipeline_runs` và job run có `adf_run_id` khớp RunId của ADF.
+- [x] Activity Databricks không chạy khi CDC lỗi.
+
+[Bằng chứng nghiệm thu prod](../de/06_van_hanh_chay_lai.md#nghiệm-thu-ad-de-19-trên-prod-sub-d).
 
 ### AD-DE-20
 
@@ -874,10 +876,12 @@ Chốt G3 phía DE: ds_data v1 và file txt cho cụm Hadoop local sẵn sàng t
 
 **Xong khi**
 
-- [ ] Task check xanh
-- [ ] _manifest.json đủ 3 cấp × 4 quy mô
-- [ ] P4 (vai ds, không thuộc de) đọc được ds_data và exports; INSERT báo PERMISSION_DENIED
-- [ ] Chạy lại job với v1 không đổi dữ liệu
+- [x] Task `check` xanh trên prod
+- [x] `_manifest.json` prod đủ 3 cấp × 4 quy mô
+- [x] P4 dùng vai `ds` từ sandbox đọc được `ds_data` và `exports`; `INSERT` báo `PERMISSION_DENIED`.
+- [x] Chạy lại job với `v1` giữ nguyên dữ liệu và 12 số đếm manifest.
+
+[Bằng chứng nghiệm thu prod](../de/08_du_lieu_cho_ds.md#đối-chiếu-khi-chạy-lại-v1-trên-prod).
 
 ### AD-DE-22
 

@@ -6,6 +6,11 @@ terraform {
       source  = "databricks/databricks"
       version = "~> 1.60"
     }
+    # Chỉ để đọc account ID từ cấu hình công khai của workspace (rule set của sp-test-bi).
+    http = {
+      source  = "hashicorp/http"
+      version = "~> 3.5"
+    }
   }
 
   backend "azurerm" {

@@ -105,7 +105,8 @@
 
 Snapshot dev `v1` cho AD-DS-11 được tạo ngày 26/11/2026 trong `instacart.23521394_ad21_ds_data`.
 Dùng [số liệu và đường dẫn export dev](../de/08_du_lieu_cho_ds.md#nghiệm-thu-v1-trên-dev).
-Bản `v1` chính thức dùng schema prod sau khi G3 prod đạt.
+Bản `v1` chính thức được tạo ngày **29/11/2026** trong `instacart.ds_data` trên Sub D.
+Xem [kết quả và manifest prod](../de/08_du_lieu_cho_ds.md#nghiệm-thu-v1-trên-prod-sub-d).
 
 | Cổng / mốc | Điều kiện vào | Việc | Xong khi |
 |---|---|---|---|
@@ -113,9 +114,11 @@ Bản `v1` chính thức dùng schema prod sau khi G3 prod đạt.
 | **G3** | Silver đạt đối soát ([de/03 §9](../de/03_silver_cdc_scd_dq.md)) | DE chạy `ds-prepare` (D0, D1) | Checklist [de/08 §7](../de/08_du_lieu_cho_ds.md) đạt → **DS bắt đầu trên cloud** |
 | DS-1 | G3 | D2 + spike hiệu năng: một lần chạy mỗi thuật toán ở 10% dữ liệu | Có ước lượng thời gian thật để chốt lưới ([04 §3](04_thuc_nghiem_danh_gia.md)) |
 | DS-2 | DS-1 | E1 đúng đắn, rồi E2–E5 | Đủ dòng `ok` / `timeout` cho mọi tổ hợp trong lưới |
-| DS-3 | Song song DS-2 | E6 trên Hadoop local | Kết quả local có trong `ml.experiment_runs` |
+| DS-3 | Sau DS-4 (ưu tiên từ 2026-11-28) | E6 trên Hadoop local | Kết quả local có trong `ml.experiment_runs` |
 | DS-4 | DS-2 | E7 trên holdout, chọn champion, API | Endpoint (hoặc Function) trả lời được |
-| **G5** | DS-2, DS-3, DS-4 | Power BI trang 6–7, báo cáo | Checklist [05 §6](05_mlflow_serving_bao_cao.md) đạt |
+| **G5** | DS-2, DS-4; DS-3 bổ sung khi xong | Power BI trang 6–7, báo cáo | Checklist [05 §6](05_mlflow_serving_bao_cao.md) đạt; mục E6 đánh dấu khi DS-3 xong, hoặc ghi lý do nếu bị cắt |
+
+Từ 2026-11-28 nhóm làm chuỗi Databricks (DS-1, DS-2, DS-4) trước, DS-3 sau cùng, và không mốc Databricks nào chờ DS-3. Thứ tự task ở [tasks/05](../tasks/05_data_science.md#thứ-tự-ưu-tiên-từ-2026-11-28-databricks-trước-local-sau).
 
 ## 6. Quy ước chung
 
