@@ -1704,7 +1704,6 @@
       ],
       "start": [],
       "finish": [
-        "AD-DS-08",
         "AD-DS-10",
         "AD-OPS-30",
         "AD-OPS-22"
@@ -1871,7 +1870,6 @@
       "start": [],
       "finish": [
         "AD-DS-14",
-        "AD-DS-15",
         "AD-DS-21",
         "AD-OPS-20"
       ],
@@ -1944,7 +1942,6 @@
       ],
       "start": [
         "AD-DS-14",
-        "AD-DS-15",
         "AD-DS-20"
       ],
       "finish": [

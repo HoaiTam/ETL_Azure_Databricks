@@ -15,7 +15,7 @@
 | [AD-DS-09](#ad-ds-09) | Định nghĩa lưới experiments.yml và viết plan_grid.py bung tổ hợp theo run_key | P4 | G5 | Chuẩn bị ngay | [#94](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/94) |
 | [AD-DS-10](#ad-ds-10) | Viết run_experiment.py chạy một tổ hợp, ghi ml.experiment_runs và MLflow | P4 | G5 | Bắt đầu: AD-DS-01, AD-DS-02, AD-DS-03, AD-DS-09 | [#95](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/95) |
 | [AD-DS-11](#ad-ds-11) | Khám phá dữ liệu ds_data v1 và chốt lưới MinSupport theo cấp item | P4 | G3 | Bắt đầu: AD-DE-21; Hoàn tất: AD-DS-09 | [#96](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/96) |
-| [AD-DS-12](#ad-ds-12) | Khai báo job ds-benchmark trong DAB và viết ingest_local.sql | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-08, AD-DS-10, AD-OPS-30, AD-OPS-22 | [#97](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/97) |
+| [AD-DS-12](#ad-ds-12) | Khai báo job ds-benchmark trong DAB và viết ingest_local.sql | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-10, AD-OPS-30, AD-OPS-22 | [#97](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/97) |
 | [AD-DS-13](#ad-ds-13) | Chạy spike DS-1 và thực nghiệm E1 kiểm đúng đắn trên dữ liệu thật | P4 | G5 | Bắt đầu: AD-DS-11, AD-DS-12 | [#98](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/98) |
 | [AD-DS-14](#ad-ds-14) | Chạy toàn bộ lưới E2–E5 trên Databricks | P4 | G5 | Bắt đầu: AD-DS-13 | [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99) |
 | [AD-DS-15](#ad-ds-15) | Chạy lưới E6 MapReduce và Spark on YARN ở local, nạp kết quả lên ml.experiment_runs | P4 | G5 | Bắt đầu: AD-DS-07, AD-DS-08; Hoàn tất: AD-DS-12 | [#100](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/100) |
@@ -25,12 +25,35 @@
 | [AD-DS-19](#ad-ds-19) | Viết model pyfunc BasketRules gợi ý món từ giỏ hàng kèm test | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-18 | [#104](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/104) |
 | [AD-DS-20](#ad-ds-20) | Chạy thực nghiệm E7 và đánh giá luật trên holdout val/test | P4 | G5 | Bắt đầu: AD-DS-13, AD-DS-18 | [#105](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/105) |
 | [AD-DS-21](#ad-ds-21) | Chọn champion, đăng ký model basket_rules vào Unity Catalog và khai báo job ds-champion | P4 | G5 | Bắt đầu: AD-DS-19, AD-DS-20 | [#106](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/106) |
-| [AD-DS-22](#ad-ds-22) | Viết view gold cho DS: association_rules, recommendations, experiment_metrics, holdout_metrics | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-14, AD-DS-15, AD-DS-21, AD-OPS-20 | [#107](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/107) |
+| [AD-DS-22](#ad-ds-22) | Viết view gold cho DS: association_rules, recommendations, experiment_metrics, holdout_metrics | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-14, AD-DS-21, AD-OPS-20 | [#107](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/107) |
 | [AD-DS-23](#ad-ds-23) | Khai báo Model Serving endpoint instacart-basket-rules trong DAB và kiểm API | P4 | G5 | Bắt đầu: AD-DS-21, AD-OPS-18 | [#108](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/108) |
 | [AD-DS-24](#ad-ds-24) | Viết Azure Function recommend gọi endpoint, có phương án B tự tra luật | P4 | G5 | Chuẩn bị ngay; Hoàn tất: AD-DS-21, AD-DS-23, AD-OPS-31 | [#109](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/109) |
 | [AD-DS-25](#ad-ds-25) | Làm Power BI trang 6 luật kết hợp và trang 7 thực nghiệm thuật toán | P4 | G5 | Bắt đầu: AD-DS-22, AD-BI-11, AD-BI-09 | [#110](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/110) |
-| [AD-DS-26](#ad-ds-26) | Phân tích kết quả thực nghiệm và viết phần DS của báo cáo, đối chiếu bài báo | P4 | G5 | Bắt đầu: AD-DS-14, AD-DS-15, AD-DS-20; Hoàn tất: AD-DS-21 | [#111](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/111) |
+| [AD-DS-26](#ad-ds-26) | Phân tích kết quả thực nghiệm và viết phần DS của báo cáo, đối chiếu bài báo | P4 | G5 | Bắt đầu: AD-DS-14, AD-DS-20; Hoàn tất: AD-DS-21 | [#111](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/111) |
 | [AD-DS-27](#ad-ds-27) | Đối chiếu checklist G5 và chốt bằng chứng phần DS | P4 | G5 | Bắt đầu: AD-DS-25, AD-DS-26; Hoàn tất: AD-DS-23, AD-DS-24 | [#112](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/112) |
+
+## Thứ tự ưu tiên từ 2026-11-28: Databricks trước, local sau
+
+Nhóm ưu tiên chuỗi train model trên Databricks. Phần Hadoop/MapReduce ở local (E6) làm sau cùng. Không task Databricks nào phải chờ task local, kể cả ở gate hoàn tất. Chiều ngược lại vẫn giữ, ví dụ AD-DS-15 chờ job `ds_ingest_local` của AD-DS-12.
+
+**Đợt A · Databricks, làm trước.** Chạy theo chuỗi khi DE có `ds_data v1` (AD-DE-21, #57):
+
+1. [AD-DS-11](#ad-ds-11) [#96](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/96): khám phá v1, chốt MinSupport
+2. [AD-DS-12](#ad-ds-12) [#97](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/97): chạy `ds-benchmark` lần đầu
+3. [AD-DS-13](#ad-ds-13) [#98](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/98): spike DS-1 và E1
+4. [AD-DS-14](#ad-ds-14) [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99): E2–E5
+5. [AD-DS-20](#ad-ds-20) [#105](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/105): E7 và holdout
+6. [AD-DS-21](#ad-ds-21) [#106](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/106): chạy `ds-champion`
+7. [AD-DS-23](#ad-ds-23) [#108](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/108): deploy endpoint, gọi `curl`
+8. [AD-DS-24](#ad-ds-24) [#109](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/109): Function (chặng 200 của AD-OPS-32 chờ endpoint này)
+9. [AD-DS-22](#ad-ds-22) [#107](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/107): view gold
+10. [AD-DS-25](#ad-ds-25) [#110](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/110), [AD-DS-26](#ad-ds-26) [#111](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/111), [AD-DS-27](#ad-ds-27) [#112](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/112): phần Databricks
+
+**Đợt B · local, làm sau cùng:**
+- [AD-DS-04](#ad-ds-04) [#89](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/89), [AD-DS-06](#ad-ds-06) [#91](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/91), [AD-DS-07](#ad-ds-07) [#92](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/92), [AD-DS-08](#ad-ds-08) [#93](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/93), [AD-DS-15](#ad-ds-15) [#100](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/100), [AD-DS-16](#ad-ds-16) [#101](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/101), [AD-DS-17](#ad-ds-17) [#102](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/102).
+- Xong đợt B thì bổ sung phần E6 vào AD-DS-22, 25, 26, 27.
+
+**Rủi ro:** hết thời gian thì đợt B là phần bị cắt. Khi đó mất mục so sánh Hadoop MapReduce với Spark (rubric) và mục E6 của checklist G5 ([ds/05 §6](../ds/05_mlflow_serving_bao_cao.md)). Báo cáo và Power BI phải viết sao cho bỏ phần E6 vẫn đứng được.
 
 ### AD-DS-01
 
@@ -269,7 +292,7 @@ Hai bản Spark cùng logic với PairCount: DataFrame (thuần JVM, so ngang Ja
 - Tài liệu: `docs/ds/03_hadoop_mapreduce_local.md §6–7, §9`, `docs/ds/00_tong_quan_ds.md §6.2`
 - **Bắt đầu sau:** [AD-DS-06](05_data_science.md#ad-ds-06) [#91](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/91)
 - **Hoàn tất còn cần:** Không có.
-- **Mở khóa:** [AD-DS-12](05_data_science.md#ad-ds-12) (hoàn tất), [AD-DS-15](05_data_science.md#ad-ds-15) (bắt đầu)
+- **Mở khóa:** [AD-DS-15](05_data_science.md#ad-ds-15) (bắt đầu)
 
 Bộ chạy đo E6 trên cụm local: 3 cài đặt × quy mô × core × 3 lần, đọc số đo từ JobHistory và Spark History. Kiểm được trên dữ liệu đồ chơi trước khi có dữ liệu thật. Phần Hadoop do P4 làm (docs/00 §7).
 
@@ -399,16 +422,16 @@ Bước D2: đo kích thước giỏ và số item phổ biến theo MinSupport 
 - Issue: [#97](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/97)
 - Tài liệu: `docs/ds/04_thuc_nghiem_danh_gia.md §5.1–5.2`, `docs/ds/03_hadoop_mapreduce_local.md §7`, `docs/devops/05_databricks_platform.md (phần DS trong bundle)`
 - **Bắt đầu sau:** Không có.
-- **Hoàn tất còn cần:** [AD-DS-08](05_data_science.md#ad-ds-08) [#93](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/93), [AD-DS-10](05_data_science.md#ad-ds-10) [#95](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/95), [AD-OPS-30](01_devops.md#ad-ops-30) [#32](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/32), [AD-OPS-22](01_devops.md#ad-ops-22) [#24](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/24)
+- **Hoàn tất còn cần:** [AD-DS-10](05_data_science.md#ad-ds-10) [#95](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/95), [AD-OPS-30](01_devops.md#ad-ops-30) [#32](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/32), [AD-OPS-22](01_devops.md#ad-ops-22) [#24](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/24)
 - **Mở khóa:** [AD-DS-13](05_data_science.md#ad-ds-13) (bắt đầu), [AD-DS-15](05_data_science.md#ad-ds-15) (hoàn tất)
 
-Job chạy lưới trên Databricks: plan → grid_c1 → grid_c2 → grid_c4 → ingest_local → publish_gold, 3 job cluster local[n] nối tiếp để vừa quota 4 vCPU.
+Job chạy lưới trên Databricks: ddl_ml → plan → grid_c1 → grid_c2 → grid_c4 → publish_gold, 3 job cluster local[n] nối tiếp để vừa quota 4 vCPU. `ingest_local` tách ra job chạy tay `ds_ingest_local` (PR #266), nên `ds-benchmark` không đọc inbox local và không chờ E6.
 
 **Việc cần làm**
 
 1. Viết bundles/resources/jobs_ds.yml phần ds_benchmark: tham số experiments/data_version, for_each concurrency 1, max_retries 2 + retry 3 phút
 2. Khai báo job_clusters c1/c2/c4 (policy ds_policy_id, local[n], shuffle partitions 16, AQE tắt, PYTHONPATH src)
-3. Viết src/ml/sql/ingest_local.sql: COPY INTO bảng tạm từ /Volumes/instacart/ml/inbox/local/ rồi MERGE ON run_key
+3. Viết src/ml/sql/ingest_local.sql (COPY INTO bảng tạm từ /Volumes/instacart/ml/inbox/local/ rồi MERGE ON run_key) và job chạy tay `ds_ingest_local`. Nghiệm thu file này chuyển sang AD-DS-15
 4. Thêm task chạy ddl_ml.sql (hoặc gọi trong plan) để bảng ml.* tồn tại trước
 5. Để publish_gold trỏ tới src/ml/sql/publish_gold.sql (file làm ở task view gold)
 6. databricks bundle validate -t dev, kiểm workspace.file_path
@@ -422,7 +445,6 @@ Job chạy lưới trên Databricks: plan → grid_c1 → grid_c2 → grid_c4 �
 
 - [ ] databricks bundle validate -t dev không lỗi
 - [ ] Deploy dev và chạy job với experiments rỗng/1 tổ hợp đồ chơi: plan ra hàng đợi, grid_c1 chạy xong một vòng
-- [ ] ingest_local nạp file e6 mẫu hai lần không sinh dòng trùng
 
 ### AD-DS-13
 
@@ -498,16 +520,16 @@ Mốc DS-2: số liệu theo MinSupport, quy mô, số item và số core cho 3 
 - Tài liệu: `docs/ds/03_hadoop_mapreduce_local.md §6–7, §9`, `docs/ds/04_thuc_nghiem_danh_gia.md §2`
 - **Bắt đầu sau:** [AD-DS-07](05_data_science.md#ad-ds-07) [#92](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/92), [AD-DS-08](05_data_science.md#ad-ds-08) [#93](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/93)
 - **Hoàn tất còn cần:** [AD-DS-12](05_data_science.md#ad-ds-12) [#97](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/97)
-- **Mở khóa:** [AD-DS-16](05_data_science.md#ad-ds-16) (bắt đầu), [AD-DS-22](05_data_science.md#ad-ds-22) (hoàn tất), [AD-DS-26](05_data_science.md#ad-ds-26) (bắt đầu)
+- **Mở khóa:** [AD-DS-16](05_data_science.md#ad-ds-16) (bắt đầu)
 
-Mốc DS-3, chạy song song DS-2: đo thật MapReduce và Spark trên cùng cụm, phần bổ sung cho lập luận của bài báo. Kết quả vào Azure qua ds-data/inbox và task ingest_local. Phần Hadoop do P4 làm (docs/00 §7).
+Mốc DS-3, làm sau DS-4 (đợt B, ưu tiên từ 2026-11-28): đo thật MapReduce và Spark trên cùng cụm, phần bổ sung cho lập luận của bài báo. Kết quả vào Azure qua ds-data/inbox và job chạy tay `ds_ingest_local`. Phần Hadoop do P4 làm (docs/00 §7).
 
 **Việc cần làm**
 
 1. Ghi cấu hình máy (CPU, RAM, ổ đĩa, cấp cho Docker) vào báo cáo; đóng ứng dụng nặng, cắm sạc
 2. Chạy bench.py đủ 81 lần (3 cài đặt × 2 nhánh × 3 lần) trên một máy
 3. Đối chiếu n_result giữa MapReduce, spark_df, spark_rdd ở cùng tổ hợp
-4. Chạy upload_results.sh rồi task ingest_local
+4. Chạy upload_results.sh rồi chạy tay job `ds_ingest_local`
 5. Chụp YARN UI, JobHistory cho báo cáo
 
 **Đầu ra**
@@ -517,6 +539,7 @@ Mốc DS-3, chạy song song DS-2: đo thật MapReduce và Spark trên cùng c�
 
 **Xong khi**
 
+- [ ] `ds_ingest_local` nạp cùng file e6 hai lần không sinh dòng trùng
 - [ ] ml.experiment_runs có đủ 81 dòng E6 từ cùng một machine
 - [ ] n_result bằng nhau giữa 3 cài đặt ở mọi tổ hợp
 
@@ -717,10 +740,10 @@ Bước D6: chọn cấu hình E7 có coverage ≥ 0,5 và HitRate@10 cao nhất
 - Issue: [#107](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/107)
 - Tài liệu: `docs/ds/05_mlflow_serving_bao_cao.md §4`, `docs/ds/00_tong_quan_ds.md §6.1`, `docs/ds/04_thuc_nghiem_danh_gia.md §8`
 - **Bắt đầu sau:** Không có.
-- **Hoàn tất còn cần:** [AD-DS-14](05_data_science.md#ad-ds-14) [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99), [AD-DS-15](05_data_science.md#ad-ds-15) [#100](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/100), [AD-DS-21](05_data_science.md#ad-ds-21) [#106](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/106), [AD-OPS-20](01_devops.md#ad-ops-20) [#22](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/22)
+- **Hoàn tất còn cần:** [AD-DS-14](05_data_science.md#ad-ds-14) [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99), [AD-DS-21](05_data_science.md#ad-ds-21) [#106](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/106), [AD-OPS-20](01_devops.md#ad-ops-20) [#22](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/22)
 - **Mở khóa:** [AD-BI-11](04_power_bi.md#ad-bi-11) (hoàn tất), [AD-DS-25](05_data_science.md#ad-ds-25) (bắt đầu)
 
-Bước D7: Power BI chỉ đọc gold; view chạy bằng quyền chủ view nên vai bi không cần vào ml hay ds_data. Viết SQL được ngay, kiểm số liệu khi đã có kết quả.
+Bước D7: Power BI chỉ đọc gold; view chạy bằng quyền chủ view nên vai bi không cần vào ml hay ds_data. Viết SQL được ngay, kiểm số liệu khi đã có kết quả. Nghiệm thu với dữ liệu E1–E5, E7 và champion; dòng E6 tự hiện trong view khi AD-DS-15 chạy `ds_ingest_local`, không phải sửa view.
 
 **Việc cần làm**
 
@@ -738,7 +761,7 @@ Bước D7: Power BI chỉ đọc gold; view chạy bằng quyền chủ view n�
 **Xong khi**
 
 - [ ] Task publish_gold xanh, chạy lại vẫn xanh
-- [ ] gold.experiment_metrics có n_ok + n_timeout = 3 cho mọi tổ hợp E2–E5 và có đủ 3 platform
+- [ ] gold.experiment_metrics có n_ok + n_timeout = 3 cho mọi tổ hợp E2–E5 (platform Databricks)
 - [ ] gold.recommendations tối đa 10 dòng mỗi product_id, theo luật của champion
 
 ### AD-DS-23
@@ -817,14 +840,15 @@ Proxy FaaS cho web, dùng managed identity lấy token Entra, không giữ token
 - **Hoàn tất còn cần:** Không có.
 - **Mở khóa:** [AD-DS-27](05_data_science.md#ad-ds-27) (bắt đầu)
 
-Trực quan kết quả DS cho rubric mục 4: luật của champion và đường thời gian, speedup, MapReduce so với Spark, HitRate theo ngưỡng.
+Trực quan kết quả DS cho rubric mục 4: luật của champion và đường thời gian, speedup, MapReduce so với Spark, HitRate theo ngưỡng. Làm phần Databricks trước (trang 6 và trang 7 với E2–E5, E7); biểu đồ E6 thêm vào trang 7 sau khi AD-DS-15 xong.
 
 **Việc cần làm**
 
 1. Import view association_rules, experiment_metrics, holdout_metrics vào model (bảng rời, không quan hệ RLS)
 2. Trang 6: bảng luật, scatter support × confidence cỡ theo lift, thẻ số luật, slicer min confidence/min lift/antecedent_size, drill-through sang trang 2
-3. Trang 7: thời gian theo MinSupp (E2), quy mô (E3), số item log (E4), speedup/efficiency (E5, E6), cột MapReduce và Spark, HitRate@10 kèm baseline (E7)
-4. Thêm trang 6–7 vào app cho 2 audience, làm mobile layout, publish
+3. Trang 7: thời gian theo MinSupp (E2), quy mô (E3), số item log (E4), speedup/efficiency (E5), HitRate@10 kèm baseline (E7)
+4. Đợt B: thêm speedup E6 và cột MapReduce so với Spark vào trang 7 khi AD-DS-15 xong
+5. Thêm trang 6–7 vào app cho 2 audience, làm mobile layout, publish
 
 **Đầu ra**
 
@@ -844,18 +868,18 @@ Trực quan kết quả DS cho rubric mục 4: luật của champion và đườ
 - Cổng: **G5**
 - Issue: [#111](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/111)
 - Tài liệu: `docs/ds/04_thuc_nghiem_danh_gia.md §8`, `docs/ds/00_tong_quan_ds.md §2`, `docs/ds/02_thuat_toan_spark.md §2, §5, §7`
-- **Bắt đầu sau:** [AD-DS-14](05_data_science.md#ad-ds-14) [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99), [AD-DS-15](05_data_science.md#ad-ds-15) [#100](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/100), [AD-DS-20](05_data_science.md#ad-ds-20) [#105](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/105)
+- **Bắt đầu sau:** [AD-DS-14](05_data_science.md#ad-ds-14) [#99](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/99), [AD-DS-20](05_data_science.md#ad-ds-20) [#105](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/105)
 - **Hoàn tất còn cần:** [AD-DS-21](05_data_science.md#ad-ds-21) [#106](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/106)
 - **Mở khóa:** [AD-DS-27](05_data_science.md#ad-ds-27) (bắt đầu), [AD-RP-06](06_bao_cao_demo.md#ad-rp-06) (bắt đầu)
 
-Đầu ra học thuật chính: biểu đồ và kết luận so với bài báo Fernandez-Basso 2024, nêu rõ giới hạn phần cứng và cách đo.
+Đầu ra học thuật chính: biểu đồ và kết luận so với bài báo Fernandez-Basso 2024, nêu rõ giới hạn phần cứng và cách đo. Viết phần Databricks trước. Mục so sánh MapReduce với Spark (E6) là mục bổ sung, viết sau cùng khi AD-DS-15 xong; chương phải đứng được khi bỏ mục này.
 
 **Việc cần làm**
 
 1. Vẽ đủ biểu đồ ở docs/ds/04 §8 từ ml.experiment_runs (trung vị 3 lần)
 2. Viết bảng đối chiếu đề tài ↔ bài báo ↔ kết quả (docs/ds/00 §2), gồm điểm khác cài đặt bc_items và k ≤ 3 cấp product
 3. Kết luận về tính exhaustive của MLlib FP-Growth (E1) và hệ quả cho nhận định về DATID
-4. Giải thích speedup/efficiency bằng tỉ lệ thời gian driver; MapReduce và Spark qua spill_mb
+4. Giải thích speedup/efficiency bằng tỉ lệ thời gian driver; đợt B: MapReduce và Spark qua spill_mb
 5. Kết quả E7 trên test so với baseline (kể cả nếu âm tính); ghi giới hạn đo bộ nhớ, phần cứng, không so chéo platform
 6. Ghi DECLAT, YAFIM vào hướng mở rộng
 
@@ -865,7 +889,7 @@ Trực quan kết quả DS cho rubric mục 4: luật của champion và đườ
 
 **Xong khi**
 
-- [ ] Có đủ 8 nhóm biểu đồ ở docs/ds/04 §8 và bảng đối chiếu với bài báo
+- [ ] Có đủ các nhóm biểu đồ ở docs/ds/04 §8 trừ E6 và bảng đối chiếu với bài báo; nhóm E6 thêm khi đợt B xong
 - [ ] Mỗi kết luận trỏ được tới run_key hoặc truy vấn trên ml.experiment_runs / ml.holdout_metrics
 
 ### AD-DS-27
@@ -880,7 +904,7 @@ Trực quan kết quả DS cho rubric mục 4: luật của champion và đườ
 - **Hoàn tất còn cần:** [AD-DS-23](05_data_science.md#ad-ds-23) [#108](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/108), [AD-DS-24](05_data_science.md#ad-ds-24) [#109](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/109)
 - **Mở khóa:** [AD-RP-06](06_bao_cao_demo.md#ad-rp-06) (hoàn tất), [AD-RP-08](06_bao_cao_demo.md#ad-rp-08) (bắt đầu)
 
-Cổng cuối của DS: kiểm từng mục checklist bằng truy vấn, ảnh chụp và lệnh gọi API thật. Endpoint hoặc Function (phương án B) phải có ít nhất một đường trả lời.
+Cổng cuối của DS: kiểm từng mục checklist bằng truy vấn, ảnh chụp và lệnh gọi API thật. Endpoint hoặc Function (phương án B) phải có ít nhất một đường trả lời. Chốt bằng chứng chuỗi model trên Databricks trước; mục E6 của checklist đánh dấu khi đợt B xong, hoặc ghi lý do nếu đợt B bị cắt.
 
 **Việc cần làm**
 
