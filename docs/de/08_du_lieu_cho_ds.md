@@ -144,9 +144,9 @@ cấp product khớp snapshot, index có 21 department và 134 aisle, và holdou
 
 - [x] Task `check` xanh trên prod.
 - [x] `_manifest.json` prod có đủ 3 cấp × 4 quy mô.
-- [ ] P4 (vai `ds`, không thuộc `de`) đọc được `ds_data.*` và volume `exports`; **không** ghi được (`INSERT` báo `PERMISSION_DENIED`). Không thử bằng P1 vì P1 thuộc `de`.
+- [x] P4 dùng vai `ds` trên sandbox đọc được `ds_data.*` và volume `exports`. `INSERT` trả `PERMISSION_DENIED`.
 - [x] Báo DS (P4) rằng `v1` đã sẵn sàng và ghi ngày tạo vào [ds/00 §5](../ds/00_tong_quan_ds.md).
-- [ ] Đối chiếu kết quả sau khi P1 chạy lại job với `v1` trên prod.
+- [x] Chạy lại job với `v1` trên prod giữ nguyên dữ liệu và manifest.
 
 ### Nghiệm thu v1 trên dev
 
@@ -195,11 +195,25 @@ Quy mô 100% của cả ba cấp khớp số giỏ prior.
 | aisle | 321.030 | 803.462 | 1.606.589 | 3.214.874 |
 | department | 321.030 | 803.462 | 1.606.589 | 3.214.874 |
 
-Mốc so cho lượt chạy lại là SHA-256 của manifest
-`63443ad7a90744057b0153763b2c87fb401db00d7c497f64a45927b9739d81d7` và số dòng, tổng `xxhash64`
-trên bảy bảng theo statement `01f1eba1-38b7-13f0-a17d-885f0e975204`.
-P1 chạy lại `v1` để đối chiếu. Phần thử vai DS đọc dữ liệu và bị chặn `INSERT`
-trên sandbox chờ Trung. [Theo dõi AD-DE-21 #57](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57).
+#### Đối chiếu khi chạy lại v1 trên prod
+
+Ngày 29/11/2026, [run 179477291659723](https://adb-7405613205911722.2.azuredatabricks.net/jobs/900607762119713/runs/179477291659723)
+chạy với cùng tham số `v1 / instacart / silver / ds_data` và cả ba task đều `SUCCESS`.
+
+- Hai bản manifest trùng từng byte, đủ 12 số đếm như bảng trên. SHA-256 của cả hai là
+  `63443ad7a90744057b0153763b2c87fb401db00d7c497f64a45927b9739d81d7`.
+- Cả bảy bảng giữ nguyên số dòng và tổng `xxhash64`. SHA-256 của bảng tổng hợp sắp theo tên bảng
+  là `46a59f1a9233f1af27d9006ed106c8b778bd04f8229679e58b5563661d8fb8d0`
+  ở cả hai lượt (statements `01f1eba1-38b7-13f0-a17d-885f0e975204` và
+  `01f1ebbc-19c3-1a0a-b31c-537b7756f6ab`).
+- `data_versions` vẫn có đúng một dòng `v1` với 3.214.874 giỏ prior, 131.209 giỏ holdout
+  và cùng `created_at` (statement lượt 2 `01f1ebbc-1390-15fd-a097-ec9951b0a816`).
+
+Từ sandbox, Trung đọc được [10.038.249 dòng trong `transactions`](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/31#issuecomment-7251089914)
+và [thấy manifest cùng ba thư mục xuất](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/32#issuecomment-7251089981).
+Câu `INSERT` vào `transactions` bị [`PERMISSION_DENIED`](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57#issuecomment-7251089915)
+vì thiếu `MODIFY` (statement `01f1ebb3-0911-1773-b0f2-da99325c2784`).
+[Báo cáo nghiệm thu #57](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57#issuecomment-7251739749).
 
 ## 8. Lỗi giữa chừng thì chạy lại thế nào
 
