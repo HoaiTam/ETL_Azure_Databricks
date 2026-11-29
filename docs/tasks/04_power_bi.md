@@ -85,7 +85,7 @@ Power BI đọc gold qua serverless SQL warehouse bằng Entra ID; nguồn repor
 - [ ] Desktop tải được dữ liệu gold qua warehouse
 - [ ] Git không chứa cache.abf hay thông tin đăng nhập
 - [ ] P3 có Pro hoặc trial còn hạn tới buổi demo, ngày hết hạn đã ghi
-- [ ] P1, P2, P4 mở được report thử bằng Desktop hoặc nhận được bản PDF
+- [ ] P1 xác nhận mở được report thử bằng Desktop hoặc bản PDF
 
 ### AD-BI-03
 
