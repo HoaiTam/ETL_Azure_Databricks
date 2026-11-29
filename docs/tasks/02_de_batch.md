@@ -801,9 +801,11 @@ pl_master 02:00 chạy CDC → OFF → job Databricks; Databricks chỉ chạy k
 
 **Xong khi**
 
-- [ ] pl_master chạy xanh trọn chuỗi
-- [ ] ops.pipeline_runs hoặc job run có adf_run_id khớp RunId của ADF
-- [ ] Activity Databricks không chạy khi CDC lỗi
+- [x] `pl_master` chạy xanh trọn chuỗi qua ADF Recovery.
+- [x] `ops.pipeline_runs` và job run có `adf_run_id` khớp RunId của ADF.
+- [x] Activity Databricks không chạy khi CDC lỗi.
+
+[Bằng chứng nghiệm thu prod](../de/06_van_hanh_chay_lai.md#nghiệm-thu-ad-de-19-trên-prod-sub-d).
 
 ### AD-DE-20
 
