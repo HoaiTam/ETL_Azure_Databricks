@@ -256,6 +256,7 @@ resource "databricks_grants" "gold" {
 
 > **SP thử vai `bi` (AD-DE-23, #59).** Tiêu chí của #59 cần một danh tính chỉ có vai `bi`: đọc được `gold`, còn đọc `silver` thì bị chặn. Không thành viên nào chỉ có vai `bi` (P4 có thêm `ds`, mà `ds` đọc được `silver`), nên stack có SP `sp-test-bi`, bật bằng `enable_bi_test_sp` trong `infra/envs/30-databricks.tfvars`.
 > - SP do Databricks quản lý, không có app registration trên Entra. Quyền lấy đúng cột `bi` của `local.role_privileges`: `USE_CATALOG` trên catalog, `USE_SCHEMA` + `SELECT` trên `gold` và `ops`, cộng `CAN_USE` trên `wh-instacart-bi`.
+> - Quyền tạo secret: tạo OAuth secret cho SP cần vai **Service Principal Manager** trên chính SP đó, workspace admin không đủ (tab Secrets báo không có quyền). Stack cấp vai này cho CI (người tạo SP) và P1 bằng `databricks_access_control_rule_set.bi_test`, cũng bật theo `enable_bi_test_sp`. Account ID trong tên rule set đọc từ `/.well-known/databricks-config` của workspace (provider `http`), không đưa vào repo.
 > - Cách thử: P1 vào **Settings → Identity and access → Service principals → `sp-test-bi` → Secrets**, tạo một OAuth secret ngắn hạn, rồi tạo profile CLI tạm (`host`, `client_id` = application ID của SP, `client_secret`) chỉ trên máy mình. Dùng profile đó chạy hai statement ở [de/05](../de/05_gold_serving.md) trên `wh-instacart-bi`, rồi ghi statement ID vào #59.
 > - Thử xong: xóa OAuth secret và profile tạm, đặt `enable_bi_test_sp = false` trong một PR để gỡ SP cùng các grant.
 > - Không đưa client secret vào file, issue hay PR.

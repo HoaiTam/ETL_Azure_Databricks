@@ -118,8 +118,8 @@ resource "databricks_service_principal" "func" {
 # minh được vế bị chặn. SP do Databricks quản lý (không có application_id), quyền lấy đúng cột bi
 # của local.role_privileges ở bước 5 cộng CAN_USE warehouse. Entitlement workspace chỉ để SP gọi được
 # API của workspace (SQL Statement Execution), không mở thêm quyền dữ liệu nào. P1 tạo OAuth secret
-# cho SP ở trang admin để thử, thử xong xóa secret và đặt enable_bi_test_sp = false
-# (docs/devops/05_databricks_platform.md bước 5).
+# cho SP ở trang admin để thử (cần vai Manager, cấp ở rule set ngay dưới), thử xong xóa secret và
+# đặt enable_bi_test_sp = false (docs/devops/05_databricks_platform.md bước 5).
 resource "databricks_service_principal" "bi_test" {
   count = var.enable_bi_test_sp ? 1 : 0
 
@@ -127,6 +127,40 @@ resource "databricks_service_principal" "bi_test" {
   workspace_access      = true
   databricks_sql_access = true
   allow_cluster_create  = false
+}
+
+# Tạo OAuth secret cho SP cần vai Service Principal Manager trên chính SP đó; workspace admin không
+# đủ (P1 thử 29/11: tab Secrets báo không có quyền). Cấp cho var.uc_managers (P1). Người tạo SP
+# (CI) tự có vai này, nên rule set phải giữ CI: PUT ghi đè mọi grant, thiếu CI thì lần apply sau CI
+# không sửa hay xóa được rule set.
+# Account ID đọc từ /.well-known/databricks-config của workspace (công khai, không cần đăng nhập),
+# để không phải đưa ID vào repo hay thêm biến riêng.
+data "http" "workspace_config" {
+  count = var.enable_bi_test_sp ? 1 : 0
+
+  url = "${startswith(local.core.databricks_workspace_url, "https://") ? "" : "https://"}${local.core.databricks_workspace_url}/.well-known/databricks-config"
+
+  lifecycle {
+    postcondition {
+      condition     = self.status_code == 200 && can(jsondecode(self.response_body).account_id)
+      error_message = "Không đọc được account_id từ /.well-known/databricks-config của workspace."
+    }
+  }
+}
+
+resource "databricks_access_control_rule_set" "bi_test" {
+  count = var.enable_bi_test_sp ? 1 : 0
+
+  # sensitive: tên chứa account ID và application ID, không để lộ nguyên văn trong log CI.
+  name = sensitive("accounts/${jsondecode(data.http.workspace_config[0].response_body).account_id}/servicePrincipals/${databricks_service_principal.bi_test[0].application_id}/ruleSets/default")
+
+  grant_rules {
+    principals = concat(
+      [databricks_service_principal.ci.acl_principal_id],
+      [for k in var.uc_managers : databricks_user.members[k].acl_principal_id],
+    )
+    role = "roles/servicePrincipal.manager"
+  }
 }
 
 # Thành viên nhóm. allow_cluster_create = false chỉ có tác dụng với người không phải admin. Kiểm
