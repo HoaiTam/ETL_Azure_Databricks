@@ -968,10 +968,10 @@ Event Hubs ở Sub B, cố ý khác region Sub A để đo độ trễ rubric 3.
 
 **Xong khi**
 
-- [ ] kcat gửi được 1 message vào :9093 bằng SAS send
-- [ ] Secret eh-* xuất hiện trong Key Vault Sub A sau up, mất sau down
-- [ ] destroy rồi apply lại xong trong 5 phút
-- [ ] Run theo lịch 0 17 * * * kết thúc với namespace bị xóa
+- [x] kcat gửi được 1 message vào :9093 bằng SAS send (thay kcat bằng producer Kafka của #220)
+- [x] Secret eh-* xuất hiện trong Key Vault Sub A sau up, mất sau down
+- [x] destroy rồi apply lại xong trong 5 phút
+- [x] Run theo lịch 0 17 * * * kết thúc với namespace bị xóa
 
 ### AD-OPS-25
 

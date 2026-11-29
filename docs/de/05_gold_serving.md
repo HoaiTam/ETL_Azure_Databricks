@@ -266,6 +266,14 @@ hoặc `INSUFFICIENT_PERMISSIONS`. Lưu statement ID và trạng thái vào
 [#59](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/59).
 Thử xong, P1 đặt `enable_bi_test_sp = false`.
 
+Kết quả ngày 29/11 trên Sub D
+([#59](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/59#issuecomment-7250683300)):
+
+| Câu lệnh | Statement ID | Kết quả |
+|---|---|---|
+| Gold `department_sales` | `01f1ebad-6a56-1c8d-924c-0babaf1b5cf2` | `SUCCEEDED` |
+| Silver `orders_batch` | `01f1ebad-6f63-1544-a355-44bd798ece6d` | `INSUFFICIENT_PERMISSIONS` (thiếu `USE SCHEMA` trên `instacart.silver`) |
+
 ## 5. Tối ưu lưu trữ và đọc/ghi (rubric 3.1, 3.4)
 
 | Kỹ thuật | Áp dụng | Hiệu quả kỳ vọng |
@@ -346,5 +354,5 @@ Với SCD1, lưu thêm `num_upserted_rows` để nhận diện lượt nạp có
 
 - [ ] Các truy vấn ở mục 4 đều đạt.
 - [ ] `SELECT * FROM instacart.ops.benchmark_results` có 4 định dạng × 3 lần.
-- [ ] P4 (vai `bi`) đọc được `gold.*` qua warehouse. Không có tài khoản chỉ mang vai `bi` (P4 còn vai `ds`, được đọc silver), nên kiểm phần chặn bằng `SHOW GRANTS ON SCHEMA instacart.silver`: không có grant nào dành riêng cho vai `bi` (bảng quyền ở devops/05 bước 5).
+- [x] Vai `bi` đọc được `gold.*` qua warehouse, đọc silver bị chặn. Không thành viên nào chỉ mang vai `bi` (P4 còn vai `ds`, được đọc silver), nên kiểm bằng SP `sp-test-bi`: đạt ngày 29/11, statement ID ở mục 4.2.
 - [ ] `gold.bi_user_access` có ít nhất 2 người, ở 2 department khác nhau.
