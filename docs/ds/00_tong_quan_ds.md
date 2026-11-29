@@ -105,7 +105,8 @@
 
 Snapshot dev `v1` cho AD-DS-11 được tạo ngày 26/11/2026 trong `instacart.23521394_ad21_ds_data`.
 Dùng [số liệu và đường dẫn export dev](../de/08_du_lieu_cho_ds.md#nghiệm-thu-v1-trên-dev).
-Bản `v1` chính thức dùng schema prod sau khi G3 prod đạt.
+Bản `v1` chính thức được tạo ngày **29/11/2026** trong `instacart.ds_data` trên Sub D.
+Xem [kết quả và manifest prod](../de/08_du_lieu_cho_ds.md#nghiệm-thu-v1-trên-prod-sub-d).
 
 | Cổng / mốc | Điều kiện vào | Việc | Xong khi |
 |---|---|---|---|

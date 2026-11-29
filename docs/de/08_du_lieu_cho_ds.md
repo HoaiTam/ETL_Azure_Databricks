@@ -134,18 +134,19 @@ cấp product khớp snapshot, index có 21 department và 134 aisle, và holdou
 
 **Ghi vào báo cáo** (chạy tay, không chặn):
 
-| Số liệu | Truy vấn | Kỳ vọng |
-|---|---|---|
-| Số giỏ `prior` / `holdout` | `ds_data.data_versions` | 3.214.874 / 131.209 (khớp checklist G3) |
-| Số item cấp product | `count(*) FROM item_index WHERE grain = 'product'` | Khoảng 49.677 (sản phẩm có trong prior) |
-| Số đơn holdout dùng được để đánh giá | `count(*) FROM holdout_eval` | Ít hơn 131.209 một chút (bỏ đơn 1 món) |
-| Số món holdout bị bỏ vì không có trong prior | Đếm `stream_order_items` không join được `item_index` | Rất nhỏ; ghi con số thật |
-| Số dòng file xuất | `_manifest.json` | Bằng `transactions` theo cấp × quy mô (task tự `assert`) |
+| Số liệu | Truy vấn | Kết quả v1 prod |
+|---|---|---:|
+| Số giỏ `prior` / `holdout` | `ds_data.data_versions` | 3.214.874 / 131.209 |
+| Số item product / aisle / department | `ds_data.item_index` theo `grain` | 49.677 / 134 / 21 |
+| Số đơn holdout dùng được để đánh giá | `ds_data.holdout_eval` theo `eval_part` | 124.364 (62.232 val / 62.132 test) |
+| Số món holdout bị bỏ vì không có trong prior | Món từ `ds_prepare_holdout` đối chiếu `item_index` cấp product | 9 |
+| Số dòng file xuất | `_manifest.json` | Đủ 12 số đếm, xem bảng nghiệm thu prod bên dưới |
 
-- [ ] Task `check` xanh.
-- [ ] `_manifest.json` có đủ 3 cấp × 4 quy mô.
-- [ ] P4 (vai `ds`, không thuộc `de`) đọc được `ds_data.*` và volume `exports`; **không** ghi được (`INSERT` báo `PERMISSION_DENIED`). Không thử bằng P1 vì P1 thuộc `de`.
-- [ ] Báo DS (P4) rằng `v1` đã sẵn sàng; ghi ngày tạo `v1` vào [ds/00 §5](../ds/00_tong_quan_ds.md).
+- [x] Task `check` xanh trên prod.
+- [x] `_manifest.json` prod có đủ 3 cấp × 4 quy mô.
+- [x] P4 dùng vai `ds` trên sandbox đọc được `ds_data.*` và volume `exports`. `INSERT` trả `PERMISSION_DENIED`.
+- [x] Báo DS (P4) rằng `v1` đã sẵn sàng và ghi ngày tạo vào [ds/00 §5](../ds/00_tong_quan_ds.md).
+- [x] Chạy lại job với `v1` trên prod giữ nguyên dữ liệu và manifest.
 
 ### Nghiệm thu v1 trên dev
 
@@ -175,25 +176,44 @@ Hai lượt kiểm `01f1e99a-339c-1383-b5f7-1ebfd72adcc4` và `01f1e99c-de1e-1e8
 Bài thử bằng chính tài khoản DS đọc bảng, đọc file và bị từ chối `INSERT` được theo dõi
 ở [issue #57](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57).
 
-### Kiểm trước khi tạo v1 trên prod Sub D
+### Nghiệm thu v1 trên prod Sub D
 
-Ngày 28/11/2026, job `instacart-ds-prepare` đã có trên Sub D với ba task
-`prepare_tables`, `export_txt` và `check`. Tham số mặc định đã được xác nhận là
-`data_version=v1`, `catalog=instacart`, `silver_schema=silver` và `ds_schema=ds_data`.
-Job chưa có lượt chạy trên Sub D. Schema `instacart.ds_data` chưa có bảng và volume
-`exports` chưa có thư mục `v1`.
+Ngày 29/11/2026, [run 605679962192382](https://adb-7405613205911722.2.azuredatabricks.net/jobs/900607762119713/runs/605679962192382)
+tạo `v1` trong `instacart.ds_data` từ `instacart.silver` sau khi
+[G3 prod đạt 25/25](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/55#issuecomment-7242198676).
+Ba task `prepare_tables`, `export_txt` và `check` đều `SUCCESS`.
+Số giỏ prior/holdout khớp dev (statement `01f1eba1-104f-1bcd-a598-e61ad4f3c76e`).
+Số item theo cấp và số đơn đánh giá ở bảng trên lấy từ statement
+`01f1eba1-3c3f-15cd-9100-b4407b018665`.
 
-Truy vấn `instacart.ops.reconciliation` trên warehouse prod trả 22/22 kiểm tra Batch
-và chưa có hàng G3 (statement `01f1eae8-a5f8-11d1-a2ab-e0a31b24cfe7`).
-Silver prod chưa có hai bảng stream và hai view hợp nhất. Sau khi P1/P3 phục hồi
-stream và prod hoàn tất batch, chọn một lượt [đối soát G3](06c_nghiem_thu_reconciliation.md)
-đúng nguồn `instacart.silver`. Kiểm đủ 25/25 dòng xanh cùng `run_id`, `profile`
-và `config_hash` trước khi chạy job DS. Kết quả G3 dev ở trên dùng để so sánh số liệu.
+Manifest ở `/Volumes/instacart/ds_data/exports/v1/_manifest.json` có đủ 12 số đếm.
+Quy mô 100% của cả ba cấp khớp số giỏ prior.
 
-Chạy job prod một lần với bốn tham số mặc định. Ghi run ID, trạng thái ba task,
-số giỏ prior/holdout và 12 số đếm từ `/Volumes/instacart/ds_data/exports/v1/_manifest.json`
-vào [#57](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57), rồi báo P4.
-Nếu số liệu khác dev, ghi rõ chênh lệch và nguồn trước khi bàn giao.
+| Cấp | 10% | 25% | 50% | 100% |
+|---|---:|---:|---:|---:|
+| product | 321.030 | 803.462 | 1.606.589 | 3.214.874 |
+| aisle | 321.030 | 803.462 | 1.606.589 | 3.214.874 |
+| department | 321.030 | 803.462 | 1.606.589 | 3.214.874 |
+
+#### Đối chiếu khi chạy lại v1 trên prod
+
+Ngày 29/11/2026, [run 179477291659723](https://adb-7405613205911722.2.azuredatabricks.net/jobs/900607762119713/runs/179477291659723)
+chạy với cùng tham số `v1 / instacart / silver / ds_data` và cả ba task đều `SUCCESS`.
+
+- Hai bản manifest trùng từng byte, đủ 12 số đếm như bảng trên. SHA-256 của cả hai là
+  `63443ad7a90744057b0153763b2c87fb401db00d7c497f64a45927b9739d81d7`.
+- Cả bảy bảng giữ nguyên số dòng và tổng `xxhash64`. SHA-256 của bảng tổng hợp sắp theo tên bảng
+  là `46a59f1a9233f1af27d9006ed106c8b778bd04f8229679e58b5563661d8fb8d0`
+  ở cả hai lượt (statements `01f1eba1-38b7-13f0-a17d-885f0e975204` và
+  `01f1ebbc-19c3-1a0a-b31c-537b7756f6ab`).
+- `data_versions` vẫn có đúng một dòng `v1` với 3.214.874 giỏ prior, 131.209 giỏ holdout
+  và cùng `created_at` (statement lượt 2 `01f1ebbc-1390-15fd-a097-ec9951b0a816`).
+
+Từ sandbox, Trung đọc được [10.038.249 dòng trong `transactions`](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/31#issuecomment-7251089914)
+và [thấy manifest cùng ba thư mục xuất](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/32#issuecomment-7251089981).
+Câu `INSERT` vào `transactions` bị [`PERMISSION_DENIED`](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57#issuecomment-7251089915)
+vì thiếu `MODIFY` (statement `01f1ebb3-0911-1773-b0f2-da99325c2784`).
+[Báo cáo nghiệm thu #57](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/57#issuecomment-7251739749).
 
 ## 8. Lỗi giữa chừng thì chạy lại thế nào
 
