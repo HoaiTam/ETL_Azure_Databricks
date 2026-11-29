@@ -1164,8 +1164,10 @@ Quota tính theo subscription nên thực nghiệm DS chạy ở Sub C để kh�
 - [x] `az account show` trên máy P4 trả về Sub C (không phải Sub A hay Sub D), cùng tenant trường
 - [x] `terraform init -backend-config=../../backend.hcl` với key `sandbox-p4.tfstate` chạy được từ máy P4 (chuyển từ AD-OPS-08: thành viên khác P1 đọc ghi được state)
 - [x] Mở được workspace sandbox
-- [ ] Cùng region: `SELECT count(*) FROM instacart.ds_data.transactions` chạy được từ sandbox
+- [x] Cùng region: `SELECT count(*) FROM instacart.ds_data.transactions` chạy được từ sandbox
 - [x] Plan lần hai No changes
+
+Bằng chứng 29/11: P4 chạy từ `dbw-instacart-sbx-p4` trên `wh-ds-sandbox`, `count(*)` = 10.038.249 (statement `01f1ebb2-ff75-12d4-a0bc-7b2e51c0e26f`), khớp (3.214.874 giỏ prior + 131.209 giỏ holdout) × 3 cấp của `ds_data` v1 ([#31](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/31)).
 
 ### AD-OPS-30
 
@@ -1197,6 +1199,11 @@ Job ds-benchmark dùng policy instacart-ds-benchmark; endpoint trong bundle riê
 
 - [x] `databricks bundle validate -t dev` xanh với biến mới
 - [x] P4 ghi được file vào /Volumes/instacart/ml/inbox/
+
+Bằng chứng bước 3 và 4 ([#32](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/32)):
+- 28/11: P4 validate và deploy bundle `bundles/sandbox/` lên Sub C, tạo đủ 3 job DS và warehouse `wh-ds-sandbox`.
+- 27/11: P4 ghi rồi xóa file thử trong `/Volumes/instacart/ml/inbox/`.
+- 29/11: từ sandbox, P4 `LIST '/Volumes/instacart/ds_data/exports/v1/'` thấy `_manifest.json` và ba thư mục `product/`, `aisle/`, `department/` (statement `01f1ebb3-03dc-1f38-8583-c52ef0f22363`).
 
 ### AD-OPS-31
 
