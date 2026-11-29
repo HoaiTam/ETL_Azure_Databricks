@@ -258,7 +258,9 @@ resource "databricks_grants" "gold" {
 > - SP do Databricks quản lý, không có app registration trên Entra. Quyền lấy đúng cột `bi` của `local.role_privileges`: `USE_CATALOG` trên catalog, `USE_SCHEMA` + `SELECT` trên `gold` và `ops`, cộng `CAN_USE` trên `wh-instacart-bi`.
 > - Quyền tạo secret: tạo OAuth secret cho SP cần vai **Service Principal Manager** trên chính SP đó, workspace admin không đủ (tab Secrets báo không có quyền). Stack cấp vai này cho CI (người tạo SP) và P1 bằng `databricks_access_control_rule_set.bi_test`, cũng bật theo `enable_bi_test_sp`. Account ID trong tên rule set đọc từ `/.well-known/databricks-config` của workspace (provider `http`), không đưa vào repo.
 > - Cách thử: P1 vào **Settings → Identity and access → Service principals → `sp-test-bi` → Secrets**, tạo một OAuth secret ngắn hạn, rồi tạo profile CLI tạm (`host`, `client_id` = application ID của SP, `client_secret`) chỉ trên máy mình. Dùng profile đó chạy hai statement ở [de/05](../de/05_gold_serving.md) trên `wh-instacart-bi`, rồi ghi statement ID vào #59.
-> - Thử xong: xóa OAuth secret và profile tạm, đặt `enable_bi_test_sp = false` trong một PR để gỡ SP cùng các grant.
+>   - Hộp thoại tạo secret bắt chọn scope. Chọn **Other APIs → `sql`**; secret nhận scope `sql:read:restricted-query`, nên profile phải có `scopes = sql:read:restricted-query` (mặc định CLI xin `all-apis` và bị từ chối).
+>   - Profile phải có `auth_type = oauth-m2m`. Thiếu dòng này mà secret rỗng hoặc sai thì CLI lặng lẽ dùng `az login` của người chạy, kết quả kiểm sai. Chạy `databricks current-user me -p <profile>` trước: phải ra application ID của SP.
+> - Thử xong: xóa OAuth secret và profile tạm, đặt `enable_bi_test_sp = false` trong một PR để gỡ SP cùng các grant. Đã làm ngày 29/11, kết quả ở [de/05 §4.2](../de/05_gold_serving.md#42-nghiệm-thu-bảng-phục-vụ-bi-ad-de-23) và #59.
 > - Không đưa client secret vào file, issue hay PR.
 
 > `databricks_grants` là **có thẩm quyền tuyệt đối**: nó ghi đè mọi grant không khai báo. Vì vậy mọi quyền trên một securable phải nằm trong **một** khối duy nhất.

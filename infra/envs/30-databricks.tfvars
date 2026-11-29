@@ -13,6 +13,7 @@ roles = {
 # SP CI cũ mất đăng nhập lúc chuyển subscription (docs/devops/chuyen_sang_sub_d.md §4).
 uc_managers = ["p1"]
 
-# AD-DE-23 (#59): SP sp-test-bi chỉ có vai bi, vì không thành viên nào chỉ có vai bi. Thử xong
-# đặt false (docs/devops/05_databricks_platform.md bước 5).
-enable_bi_test_sp = true
+# AD-DE-23 (#59): SP sp-test-bi chỉ có vai bi, vì không thành viên nào chỉ có vai bi. Đã thử xong
+# ngày 29/11 (gold đọc được, silver bị chặn), nên tắt để gỡ SP và grant
+# (docs/devops/05_databricks_platform.md bước 5).
+enable_bi_test_sp = false
