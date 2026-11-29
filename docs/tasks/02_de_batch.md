@@ -938,9 +938,11 @@ Power BI chỉ đọc bảng nhỏ đã tổng hợp: kpi_daily, kpi_by_dow_hour
 
 **Xong khi**
 
-- [ ] sum(items) của department_sales = count(*) của fact_order_lines
-- [ ] product_360 đúng 49.688 dòng
-- [ ] P4 (vai bi) đọc được gold.* qua warehouse; SHOW GRANTS ON SCHEMA instacart.silver không có grant riêng cho vai bi (P4 còn vai ds nên đọc được silver)
+- [x] `sum(items)` của `department_sales` bằng `count(*)` của `fact_order_lines` (33.819.106).
+- [x] `product_360` đúng 49.688 dòng.
+- [ ] P1 dùng `sp-test-bi` đọc được `gold.*` qua warehouse và bị từ chối khi đọc `silver.*`.
+
+[Bằng chứng đối soát G4 prod](../de/05_gold_serving.md#đối-soát-ad-de-23-trên-prod-sub-d).
 
 ### AD-DE-24
 

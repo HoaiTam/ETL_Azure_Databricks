@@ -239,13 +239,20 @@ và xác nhận Power BI nhận được phạm vi phòng ban đúng. Chỉ ghi 
 từ `gold.bi_user_access` vào issue. P4 có thêm vai `ds`, nên P1 dùng `sp-test-bi`
 để xác minh quyền đọc Gold và Silver của riêng vai `bi` theo mục dưới.
 
-#### Kiểm điều kiện thử quyền BI trên Sub D
+#### Đối soát AD-DE-23 trên prod Sub D
 
-Ngày 28/11/2026, warehouse serverless `wh-instacart-bi` đã có trên Sub D.
-`instacart.silver.orders_batch` đã tồn tại, còn schema `instacart.gold` chưa có
-bảng phục vụ BI trên phiên P2 kiểm tra. Quyền hiệu lực trả về cho phiên P2 là
-`ALL_PRIVILEGES` trên cả hai schema. Phiên P2 thiếu quyền `CAN_MANAGE` để đọc ACL
-của warehouse.
+Ngày 28/11/2026, G4 prod đạt 4/4 trên Databricks run `710896176146630` sau #283.
+[Chi tiết và statement ID trên #59](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/59#issuecomment-7242636704).
+
+| Kiểm tra | Kết quả prod |
+|---|---:|
+| `count(*)` của `fact_order_lines` | 33.819.106 |
+| `sum(items)` của `department_sales` | 33.819.106 |
+| `product_360`, số dòng và số sản phẩm phân biệt | 49.688 / 49.688 |
+| `dim_department`, số mã phân biệt và `max(n)` | 21 / 1 |
+| `bi_user_access`, số người và số ngành | 2 / 2 |
+
+Gold đã sẵn sàng cho phép thử quyền trên `wh-instacart-bi`. P1 thực hiện và ghi kết quả vào #59.
 
 [Terraform](../../infra/envs/30-databricks.tfvars) gán vai `bi` cho P4, đồng thời
 P4 có vai `ds`. Stack áp dụng hợp quyền theo từng thành viên. Vai `bi` có
