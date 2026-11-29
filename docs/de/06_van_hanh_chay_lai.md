@@ -110,6 +110,24 @@ vẫn theo dõi AD-DE-15, AD-DE-16 và AD-DE-17. Phần tạo view và đối so
    `adf_run_id` với ADF và diễn tập CDC lỗi trong bản Debug chưa publish theo
    [checklist ADF](../../adf/README.md#nghiệm-thu-sau-khi-p1-publish).
 
+### Nghiệm thu AD-DE-19 trên prod Sub D
+
+Ngày 28/11/2026, ADF Recovery `0c8a9ab4-37d0-403b-92fa-80c34c04b575`
+kết thúc `Succeeded`. ADF ghi `Succeeded` cho `ingest_retail_db`, `ingest_off` và
+`run_batch_medallion`. CDC sao chép 0 dòng ở hai capture instance. ADF dùng kết quả
+OFF của lượt gốc và không tạo thêm job crawl.
+[Báo cáo nghiệm thu #55](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/55#issuecomment-7242198676).
+
+[Databricks batch run 710896176146630](https://adb-7405613205911722.2.azuredatabricks.net/jobs/1085889167318264/runs/710896176146630)
+đạt `SUCCESS`. Tham số job và `instacart.ops.pipeline_runs.adf_run_id` cùng khớp RunId
+ADF. Audit có trạng thái `succeeded` và 22/22 kiểm tra Batch đạt
+(statement `01f1eb4c-5d41-13ea-9658-c02585642c44`).
+
+Ở lượt `a6c6c3b4-2ac9-45fc-bd9b-2aaecef9c2fa`, CDC lỗi SQL 2812.
+ADF không chạy `ingest_off` và `run_batch_medallion`, Jobs API cũng không thấy
+job run Databricks mới tương ứng.
+[Bằng chứng nhánh lỗi CDC](https://github.com/Vinh5905/ETL_Azure_Databricks/issues/55#issuecomment-7238113616).
+
 ## 3. Event log và `ops.dq_results`
 
 Cấu hình publish event log UC của batch đã có trong bundle AD-DE-08. Stream dùng cùng schema ops
